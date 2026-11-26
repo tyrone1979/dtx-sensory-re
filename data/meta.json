@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "name": "DTx-Sensory-RE",
+  "n_articles": 6520,
+  "n_triples": 9466,
+  "n_entities": 1362,
+  "splits": {
+    "test": 490,
+    "dev": 955,
+    "train": 5075
+  },
+  "triples_by_split": {
+    "test": 944,
+    "dev": 1323,
+    "train": 7199
+  },
+  "figshare": "https://doi.org/10.6084/m9.figshare.35037670",
+  "software": "https://doi.org/10.6084/m9.figshare.35048686",
+  "github": "https://github.com/tyrone1979/dtx-sensory-re",
+  "license": "CC0-1.0",
+  "files": {
+    "entities": "entities.json",
+    "test": "split_test.json",
+    "dev": "split_dev.json",
+    "train": "split_train.json"
+  }
+}

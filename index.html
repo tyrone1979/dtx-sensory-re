@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DTx-Sensory-RE — PubMed relation extraction corpus</title>
+  <meta name="description" content="Browse and search DTx-Sensory-RE: an open PubMed corpus for document-level relation extraction of multi-sensory therapeutic interventions and health outcomes. Free access, no login." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <header class="wrap hero">
+    <p class="lede" style="letter-spacing:0.08em; text-transform:uppercase; font-size:0.8rem; color:var(--accent); margin:0;">Open biomedical language resource</p>
+    <h1 class="brand">DTx-Sensory-RE</h1>
+    <p class="lede">A PubMed corpus for document-level (intervention, relation, outcome) extraction of multi-sensory non-pharmacological interventions. Browse articles and gold triples below — no login required.</p>
+
+    <div class="search-panel" role="search">
+      <div class="search-row">
+        <input id="q" type="search" placeholder="Search PMID, title, abstract, entity id, or evidence…" autocomplete="off" />
+        <button id="go" type="button">Search</button>
+      </div>
+      <div class="filters">
+        <select id="split" aria-label="Split">
+          <option value="all">All splits</option>
+          <option value="test">Test</option>
+          <option value="dev">Dev</option>
+          <option value="train">Train</option>
+        </select>
+        <select id="relation" aria-label="Relation">
+          <option value="all">All relations</option>
+          <option value="reduces">reduces</option>
+          <option value="improves">improves</option>
+        </select>
+        <select id="sense" aria-label="Sense">
+          <option value="all">All senses</option>
+          <option value="visual">visual</option>
+          <option value="auditory">auditory</option>
+          <option value="olfactory">olfactory</option>
+          <option value="gustatory">gustatory</option>
+          <option value="tactile">tactile</option>
+          <option value="perceptual">perceptual</option>
+          <option value="multiple_senses">multiple_senses</option>
+        </select>
+        <select id="goldType" aria-label="Gold type">
+          <option value="all">All gold types</option>
+          <option value="human_reviewed">human_reviewed</option>
+          <option value="distant">distant / distant_supervision</option>
+        </select>
+      </div>
+      <div class="stats" id="stats" aria-live="polite"></div>
+      <div class="links" id="links"></div>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <section class="panel">
+      <h2>Articles <span id="count" class="mono" style="font-weight:500;color:var(--muted);font-size:0.9rem;"></span></h2>
+      <div id="status" class="status">Loading corpus…</div>
+      <div id="list" class="list"></div>
+    </section>
+    <section class="panel">
+      <h2>Record</h2>
+      <div id="detail" class="detail"><p class="empty">Select an article to inspect title, abstract, and gold triples.</p></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Data license: CC0 1.0. Companion code: MIT. This browser is a static mirror for open inspection; canonical snapshots remain on figshare. Planned public availability: at least two years from first online release.</p>
+    <p>Contact / issues: via the GitHub repository linked above.</p>
+  </footer>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>
